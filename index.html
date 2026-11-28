@@ -198,9 +198,21 @@
           </video>
           <p class="carousel-caption">Doll-Throwing</p>
         </div>
+        <div class="item">
+          <video poster="./static/videos/cup-stacking/scout.jpg" autoplay muted loop playsinline preload="metadata">
+            <source src="./static/videos/cup-stacking/scout.mp4" type="video/mp4">
+          </video>
+          <p class="carousel-caption">Cup-Stacking</p>
+        </div>
+        <div class="item">
+          <video poster="./static/videos/shape-insertion/scout.jpg" autoplay muted loop playsinline preload="metadata">
+            <source src="./static/videos/shape-insertion/scout.mp4" type="video/mp4">
+          </video>
+          <p class="carousel-caption">Shape-Insertion</p>
+        </div>
       </div>
       <p class="has-text-centered carousel-note">
-        <span class="method-name">SCOUT</span> on the four real-world tasks (real-time playback).
+        <span class="method-name">SCOUT</span> on the six real-world tasks (real-time playback).
       </p>
     </div>
   </div>
@@ -269,7 +281,7 @@
         <h2 class="title is-3">Real-World Comparisons</h2>
         <div class="content has-text-justified">
           <p>
-            We refine a frozen &pi;<sub>0.5</sub> policy on a bimanual YAM platform across four
+            We refine a frozen &pi;<sub>0.5</sub> policy on a bimanual YAM platform across six
             tasks spanning long-horizon, precise, and dynamic manipulation. Every method is trained
             online for 300 episodes and evaluated on 50 trials. Pick a task to compare one episode
             of each method side by side. Clips are aligned to the first robot motion and play
@@ -282,8 +294,8 @@
           <li class="task-tab" data-task="ethernet-insertion"><a>Ethernet-Insertion</a></li>
           <li class="task-tab" data-task="lego-click"><a>LEGO-Click</a></li>
           <li class="task-tab" data-task="doll-throwing"><a>Doll-Throwing</a></li>
-          <li class="task-tab" data-task="cup-tree"><a>Cup-Tree</a></li>
-          <li class="task-tab" data-task="shape-sorting"><a>Shape-Sorting</a></li>
+          <li class="task-tab" data-task="cup-stacking"><a>Cup-Stacking</a></li>
+          <li class="task-tab" data-task="shape-insertion"><a>Shape-Insertion</a></li>
           </ul>
         </div>
       <div class="task-panel" data-task="cube-stacking">
@@ -542,17 +554,17 @@
           </div>
         </div>
       </div>
-      <div class="task-panel is-hidden" data-task="cup-tree">
+      <div class="task-panel is-hidden" data-task="cup-stacking">
         <p class="has-text-centered task-description">
-          <span class="tag is-light">Long-horizon</span> Stack the four cups onto the bottle to build a cup tree.
+          <span class="tag is-light">Long-horizon</span> Stack four red cups, then invert the stack onto the bottle.
         </p>
         <div class="columns is-variable is-2">
           <div class="column is-half">
             <figure class="compare-video is-ours" data-outcome="success">
               <div class="video-wrap">
                 <video muted playsinline preload="none"
-                       poster="./static/videos/cup-tree/scout.jpg">
-                  <source src="./static/videos/cup-tree/scout.mp4" type="video/mp4">
+                       poster="./static/videos/cup-stacking/scout.jpg">
+                  <source src="./static/videos/cup-stacking/scout.mp4" type="video/mp4">
                 </video>
               </div>
               <figcaption><span class="method-name">SCOUT</span> (ours)</figcaption>
@@ -562,8 +574,8 @@
             <figure class="compare-video" data-outcome="success">
               <div class="video-wrap">
                 <video muted playsinline preload="none"
-                       poster="./static/videos/cup-tree/base.jpg">
-                  <source src="./static/videos/cup-tree/base.mp4" type="video/mp4">
+                       poster="./static/videos/cup-stacking/base.jpg">
+                  <source src="./static/videos/cup-stacking/base.mp4" type="video/mp4">
                 </video>
               </div>
               <figcaption>Base policy (&pi;<sub>0.5</sub>)</figcaption>
@@ -575,8 +587,8 @@
             <figure class="compare-video" data-outcome="fail">
               <div class="video-wrap">
                 <video muted playsinline preload="none"
-                       poster="./static/videos/cup-tree/rlt.jpg">
-                  <source src="./static/videos/cup-tree/rlt.mp4" type="video/mp4">
+                       poster="./static/videos/cup-stacking/rlt.jpg">
+                  <source src="./static/videos/cup-stacking/rlt.mp4" type="video/mp4">
                 </video>
               </div>
               <figcaption>RLT</figcaption>
@@ -586,8 +598,8 @@
             <figure class="compare-video" data-outcome="fail">
               <div class="video-wrap">
                 <video muted playsinline preload="none"
-                       poster="./static/videos/cup-tree/dsrl.jpg">
-                  <source src="./static/videos/cup-tree/dsrl.mp4" type="video/mp4">
+                       poster="./static/videos/cup-stacking/dsrl.jpg">
+                  <source src="./static/videos/cup-stacking/dsrl.mp4" type="video/mp4">
                 </video>
               </div>
               <figcaption>DSRL</figcaption>
@@ -597,8 +609,8 @@
             <figure class="compare-video" data-outcome="success">
               <div class="video-wrap">
                 <video muted playsinline preload="none"
-                       poster="./static/videos/cup-tree/dsrl-rlt.jpg">
-                  <source src="./static/videos/cup-tree/dsrl-rlt.mp4" type="video/mp4">
+                       poster="./static/videos/cup-stacking/dsrl-rlt.jpg">
+                  <source src="./static/videos/cup-stacking/dsrl-rlt.mp4" type="video/mp4">
                 </video>
               </div>
               <figcaption>DSRL<sub>RLT</sub></figcaption>
@@ -606,17 +618,17 @@
           </div>
         </div>
       </div>
-      <div class="task-panel is-hidden" data-task="shape-sorting">
+      <div class="task-panel is-hidden" data-task="shape-insertion">
         <p class="has-text-centered task-description">
-          <span class="tag is-light">Precise</span> Insert the green and yellow blocks into the shape sorter.
+          <span class="tag is-light">Long-horizon</span> Close the box base, insert the cuboid, rotate the box, and insert the pentagonal prism.
         </p>
         <div class="columns is-variable is-2">
           <div class="column is-half">
             <figure class="compare-video is-ours" data-outcome="success">
               <div class="video-wrap">
                 <video muted playsinline preload="none"
-                       poster="./static/videos/shape-sorting/scout.jpg">
-                  <source src="./static/videos/shape-sorting/scout.mp4" type="video/mp4">
+                       poster="./static/videos/shape-insertion/scout.jpg">
+                  <source src="./static/videos/shape-insertion/scout.mp4" type="video/mp4">
                 </video>
               </div>
               <figcaption><span class="method-name">SCOUT</span> (ours)</figcaption>
@@ -626,8 +638,8 @@
             <figure class="compare-video" data-outcome="fail">
               <div class="video-wrap">
                 <video muted playsinline preload="none"
-                       poster="./static/videos/shape-sorting/base.jpg">
-                  <source src="./static/videos/shape-sorting/base.mp4" type="video/mp4">
+                       poster="./static/videos/shape-insertion/base.jpg">
+                  <source src="./static/videos/shape-insertion/base.mp4" type="video/mp4">
                 </video>
               </div>
               <figcaption>Base policy (&pi;<sub>0.5</sub>)</figcaption>
@@ -639,8 +651,8 @@
             <figure class="compare-video" data-outcome="fail">
               <div class="video-wrap">
                 <video muted playsinline preload="none"
-                       poster="./static/videos/shape-sorting/rlt.jpg">
-                  <source src="./static/videos/shape-sorting/rlt.mp4" type="video/mp4">
+                       poster="./static/videos/shape-insertion/rlt.jpg">
+                  <source src="./static/videos/shape-insertion/rlt.mp4" type="video/mp4">
                 </video>
               </div>
               <figcaption>RLT</figcaption>
@@ -650,8 +662,8 @@
             <figure class="compare-video" data-outcome="fail">
               <div class="video-wrap">
                 <video muted playsinline preload="none"
-                       poster="./static/videos/shape-sorting/dsrl.jpg">
-                  <source src="./static/videos/shape-sorting/dsrl.mp4" type="video/mp4">
+                       poster="./static/videos/shape-insertion/dsrl.jpg">
+                  <source src="./static/videos/shape-insertion/dsrl.mp4" type="video/mp4">
                 </video>
               </div>
               <figcaption>DSRL</figcaption>
@@ -661,8 +673,8 @@
             <figure class="compare-video" data-outcome="fail">
               <div class="video-wrap">
                 <video muted playsinline preload="none"
-                       poster="./static/videos/shape-sorting/dsrl-rlt.jpg">
-                  <source src="./static/videos/shape-sorting/dsrl-rlt.mp4" type="video/mp4">
+                       poster="./static/videos/shape-insertion/dsrl-rlt.jpg">
+                  <source src="./static/videos/shape-insertion/dsrl-rlt.mp4" type="video/mp4">
                 </video>
               </div>
               <figcaption>DSRL<sub>RLT</sub></figcaption>
@@ -692,7 +704,7 @@
       <div class="column is-full-width">
         <h2 class="title is-3">Real-World Results</h2>
         <img src="./static/images/real-world-results.png" class="figure-image"
-             alt="Real-world success rate and 10-minute throughput for the base policy, RLT, DSRL, DSRL-RLT, and SCOUT on four tasks.">
+             alt="Real-world success rate and 10-minute throughput for the base policy, RLT, DSRL, DSRL-RLT, and SCOUT on six tasks.">
         <p class="figure-caption">
           Top: success rate (%) over 50 evaluation trials per task. Bottom: throughput, the number
           of successful completions within 10 minutes of execution. The dashed line marks the frozen
@@ -700,7 +712,7 @@
         </p>
         <div class="columns highlight-stats">
           <div class="column has-text-centered">
-            <p class="stat">4 / 4</p>
+            <p class="stat">6 / 6</p>
             <p>tasks with the highest throughput among all methods</p>
           </div>
           <div class="column has-text-centered">
@@ -742,6 +754,22 @@
               A faster throw would miss the bin, so <span class="method-name">SCOUT</span> keeps the
               pace and improves success (68% to 84%). DSRL<sub>RLT</sub>'s second VLA pass stalls
               the arm, and it fails every throw.
+            </p>
+          </div>
+          <div class="column is-half">
+            <p class="result-note-title">Cup-Stacking</p>
+            <p>
+              <span class="method-name">SCOUT</span> raises success from 20% to 70%, the best of any
+              method, and more than doubles the best baseline's throughput (19 vs. 9). The hardest step is
+              reaching for the farthest cup, which can tip; no policy recovers once a cup falls.
+            </p>
+          </div>
+          <div class="column is-half">
+            <p class="result-note-title">Shape-Insertion</p>
+            <p>
+              Success requires both insertions. <span class="method-name">SCOUT</span> reaches 40%
+              (vs. 4% for the base policy and at most 10% for any baseline) and is the only method
+              to complete any trial within the 10-minute throughput window.
             </p>
           </div>
         </div>
