@@ -282,6 +282,8 @@
           <li class="task-tab" data-task="ethernet-insertion"><a>Ethernet-Insertion</a></li>
           <li class="task-tab" data-task="lego-click"><a>LEGO-Click</a></li>
           <li class="task-tab" data-task="doll-throwing"><a>Doll-Throwing</a></li>
+          <li class="task-tab" data-task="cup-tree"><a>Cup-Tree</a></li>
+          <li class="task-tab" data-task="shape-sorting"><a>Shape-Sorting</a></li>
           </ul>
         </div>
       <div class="task-panel" data-task="cube-stacking">
@@ -533,6 +535,134 @@
                 <video muted playsinline preload="none"
                        poster="./static/videos/doll-throwing/dsrl-rlt.jpg">
                   <source src="./static/videos/doll-throwing/dsrl-rlt.mp4" type="video/mp4">
+                </video>
+              </div>
+              <figcaption>DSRL<sub>RLT</sub></figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+      <div class="task-panel is-hidden" data-task="cup-tree">
+        <p class="has-text-centered task-description">
+          <span class="tag is-light">Long-horizon</span> Stack the four cups onto the bottle to build a cup tree.
+        </p>
+        <div class="columns is-variable is-2">
+          <div class="column is-half">
+            <figure class="compare-video is-ours" data-outcome="success">
+              <div class="video-wrap">
+                <video muted playsinline preload="none"
+                       poster="./static/videos/cup-tree/scout.jpg">
+                  <source src="./static/videos/cup-tree/scout.mp4" type="video/mp4">
+                </video>
+              </div>
+              <figcaption><span class="method-name">SCOUT</span> (ours)</figcaption>
+            </figure>
+          </div>
+          <div class="column is-half">
+            <figure class="compare-video" data-outcome="success">
+              <div class="video-wrap">
+                <video muted playsinline preload="none"
+                       poster="./static/videos/cup-tree/base.jpg">
+                  <source src="./static/videos/cup-tree/base.mp4" type="video/mp4">
+                </video>
+              </div>
+              <figcaption>Base policy (&pi;<sub>0.5</sub>)</figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="columns is-variable is-2">
+          <div class="column is-one-third">
+            <figure class="compare-video" data-outcome="fail">
+              <div class="video-wrap">
+                <video muted playsinline preload="none"
+                       poster="./static/videos/cup-tree/rlt.jpg">
+                  <source src="./static/videos/cup-tree/rlt.mp4" type="video/mp4">
+                </video>
+              </div>
+              <figcaption>RLT</figcaption>
+            </figure>
+          </div>
+          <div class="column is-one-third">
+            <figure class="compare-video" data-outcome="fail">
+              <div class="video-wrap">
+                <video muted playsinline preload="none"
+                       poster="./static/videos/cup-tree/dsrl.jpg">
+                  <source src="./static/videos/cup-tree/dsrl.mp4" type="video/mp4">
+                </video>
+              </div>
+              <figcaption>DSRL</figcaption>
+            </figure>
+          </div>
+          <div class="column is-one-third">
+            <figure class="compare-video" data-outcome="success">
+              <div class="video-wrap">
+                <video muted playsinline preload="none"
+                       poster="./static/videos/cup-tree/dsrl-rlt.jpg">
+                  <source src="./static/videos/cup-tree/dsrl-rlt.mp4" type="video/mp4">
+                </video>
+              </div>
+              <figcaption>DSRL<sub>RLT</sub></figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+      <div class="task-panel is-hidden" data-task="shape-sorting">
+        <p class="has-text-centered task-description">
+          <span class="tag is-light">Precise</span> Insert the green and yellow blocks into the shape sorter.
+        </p>
+        <div class="columns is-variable is-2">
+          <div class="column is-half">
+            <figure class="compare-video is-ours" data-outcome="success">
+              <div class="video-wrap">
+                <video muted playsinline preload="none"
+                       poster="./static/videos/shape-sorting/scout.jpg">
+                  <source src="./static/videos/shape-sorting/scout.mp4" type="video/mp4">
+                </video>
+              </div>
+              <figcaption><span class="method-name">SCOUT</span> (ours)</figcaption>
+            </figure>
+          </div>
+          <div class="column is-half">
+            <figure class="compare-video" data-outcome="fail">
+              <div class="video-wrap">
+                <video muted playsinline preload="none"
+                       poster="./static/videos/shape-sorting/base.jpg">
+                  <source src="./static/videos/shape-sorting/base.mp4" type="video/mp4">
+                </video>
+              </div>
+              <figcaption>Base policy (&pi;<sub>0.5</sub>)</figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="columns is-variable is-2">
+          <div class="column is-one-third">
+            <figure class="compare-video" data-outcome="fail">
+              <div class="video-wrap">
+                <video muted playsinline preload="none"
+                       poster="./static/videos/shape-sorting/rlt.jpg">
+                  <source src="./static/videos/shape-sorting/rlt.mp4" type="video/mp4">
+                </video>
+              </div>
+              <figcaption>RLT</figcaption>
+            </figure>
+          </div>
+          <div class="column is-one-third">
+            <figure class="compare-video" data-outcome="fail">
+              <div class="video-wrap">
+                <video muted playsinline preload="none"
+                       poster="./static/videos/shape-sorting/dsrl.jpg">
+                  <source src="./static/videos/shape-sorting/dsrl.mp4" type="video/mp4">
+                </video>
+              </div>
+              <figcaption>DSRL</figcaption>
+            </figure>
+          </div>
+          <div class="column is-one-third">
+            <figure class="compare-video" data-outcome="fail">
+              <div class="video-wrap">
+                <video muted playsinline preload="none"
+                       poster="./static/videos/shape-sorting/dsrl-rlt.jpg">
+                  <source src="./static/videos/shape-sorting/dsrl-rlt.mp4" type="video/mp4">
                 </video>
               </div>
               <figcaption>DSRL<sub>RLT</sub></figcaption>
