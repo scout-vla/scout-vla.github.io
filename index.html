@@ -227,29 +227,27 @@
         <h2 class="title is-3">Abstract</h2>
         <div class="content has-text-justified">
           <p>
-            Contact-rich and dynamic manipulation often require well-crafted refinement methods
-            that can learn from sparse rewards while preserving efficient execution beyond a large
-            pretrained policy. We introduce <span class="method-name">SCOUT</span>, a lightweight
-            framework for refining pre-trained vision-language-action (VLA) policies online through
-            critic-guided Schrödinger transport.
+            Pretrained vision-language-action (VLA) policies perform diverse manipulation tasks, but
+            precise, contact-rich execution remains unreliable. Improving these policies through
+            online interaction requires learning effective action corrections only when prior action
+            is unreliable. We introduce <span class="method-name">SCOUT</span>, a lightweight refinement framework that uses the frozen
+            VLA's predicted action chunk as the starting point of critic-guided Schrödinger transport.
           </p>
           <p>
-            <span class="method-name">SCOUT</span> formulates policy improvement as a Schrödinger
-            bridge from the VLA's reference action chunk to a distribution of promising corrections,
-            where a critic proposes and reweights multiple candidate action chunks, thereby
-            constructing a training target that captures coordinated changes across action space
-            and time. We exploit the point-source structure induced by conditioning on the VLA
-            reference action, enabling tractable bridge regression toward an online critic-weighted
-            target. This enables simulation-free learning through endpoint regression on Brownian
-            interpolants without iterative coupling training.
+            During training, critics weight a pool of exploratory and gradient-guided action proposals
+            to identify promising alternatives. A point-source bridge trains a compact actor to predict
+            these alternatives from noisy intermediate actions, learning how to transform the VLA
+            reference into a refined action chunk. This moves candidate search into training:
+            deployment requires only one VLA request and two lightweight actor evaluations.
           </p>
           <p>
-            We evaluate <span class="method-name">SCOUT</span> on simulated benchmarks and
-            real-world precise manipulation tasks. <span class="method-name">SCOUT</span> improves
-            success rates over RLT and DSRL baseline methods. It achieves comparable measured
-            inference latency to RLT and improves real-world active-execution throughput over RLT
-            and both DSRL variants. Together, these results demonstrate that reference-conditioned
-            action transport strengthens effective online refinement with low deployment overhead.
+            Experiments on LIBERO, LIBERO-PRO, and six real-world manipulation tasks show that
+            <span class="method-name">SCOUT</span> matches leading refinement baselines in distribution and outperforms them
+            under layout shifts. On hardware, it achieves the highest overall success rate and higher
+            execution throughput across all six tasks than baselines. Controlled ablations demonstrate
+            that both candidate construction and stochastic bridge training contribute to these gains.
+            Together, these findings show that reference-conditioned transport can improve pretrained
+            robotic policies while retaining efficient deployment.
           </p>
         </div>
       </div>
@@ -703,7 +701,7 @@
     <div class="columns is-centered">
       <div class="column is-full-width">
         <h2 class="title is-3">Real-World Results</h2>
-        <img src="./static/images/real-world-results.png" class="figure-image"
+        <img src="./static/images/real-world-results.png?v=6tasks" class="figure-image"
              alt="Real-world success rate and 10-minute throughput for the base policy, RLT, DSRL, DSRL-RLT, and SCOUT on six tasks.">
         <p class="figure-caption">
           Top: success rate (%) over 50 evaluation trials per task. Bottom: throughput, the number
@@ -791,34 +789,41 @@
         <h2 class="title is-3">Simulation Results</h2>
         <div class="content has-text-justified">
           <p>
-            We evaluate on 20 LIBERO tasks and 10 LIBERO-PRO layouts, where LIBERO-PRO exchanges
+            We evaluate on 26 LIBERO tasks and 36 LIBERO-PRO layouts, where LIBERO-PRO exchanges
             object-placement regions and uses held-out initial states for evaluation. All methods
             refine the same frozen &pi;<sub>0.5</sub> checkpoint, train online for 300 episodes, and
             are evaluated on 100 trials per task.
           </p>
         </div>
-        <img src="./static/images/sim-improvement.png" class="figure-image"
+        <img src="./static/images/sim-improvement.png?v=26-36" class="figure-image"
              alt="Average success-rate gain over the base policy on LIBERO and LIBERO-PRO for DSRL, DSRL-RLT, RLT, and SCOUT.">
         <p class="figure-caption">
-          <b>Average success-rate gain over the base policy</b> (percentage points), over the 20
-          LIBERO tasks (left) and the 10 LIBERO-PRO layouts (right).
+          <b>Average success-rate gain over the base policy</b> (percentage points), over the 26
+          LIBERO tasks (left) and the 36 LIBERO-PRO layouts (right).
         </p>
         <div class="columns highlight-stats">
           <div class="column has-text-centered">
-            <p class="stat">53.1% &rarr; 92.3%</p>
-            <p>LIBERO average success, tying DSRL<sub>RLT</sub> at half its VLA passes per
-              decision</p>
+            <p class="stat">52.6% &rarr; 87.3%</p>
+            <p>LIBERO average success, comparable to DSRL<sub>RLT</sub> (86.5%) with one VLA
+              request per decision instead of two</p>
           </div>
           <div class="column has-text-centered">
-            <p class="stat">+57.5 pts</p>
-            <p>LIBERO-PRO gain, 7.7 points above the next best method and over 30 above RLT</p>
+            <p class="stat">41.7% &rarr; 87.7%</p>
+            <p>LIBERO-PRO average success under layout shifts, 4.0 points above DSRL<sub>RLT</sub>
+              and 18.2 above RLT</p>
           </div>
           <div class="column has-text-centered">
-            <p class="stat">30 / 30</p>
-            <p>simulated tasks improved over the base policy; every baseline regresses on at least
-              two</p>
+            <p class="stat">1 / 62</p>
+            <p>simulated tasks where <span class="method-name">SCOUT</span> falls below the base policy (by 3 points);
+              DSRL<sub>RLT</sub> regresses on 7, by up to 21</p>
           </div>
         </div>
+        <img src="./static/images/sim-robustness.png" class="figure-image" style="max-width: 560px;"
+             alt="Per-task change in success rate over the base policy for RLT, DSRL, DSRL-RLT, and SCOUT across 62 simulated tasks, with the number of regressions per method.">
+        <p class="figure-caption has-text-centered">
+          <b>Change in success rate over the base policy</b> on each of the 26 LIBERO tasks and 36
+          LIBERO-PRO layouts. Negative values are regressions.
+        </p>
 
       </div>
     </div>
